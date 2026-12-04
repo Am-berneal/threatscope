@@ -26,6 +26,7 @@ Grouped incidents with an attack timeline.  ·  Rules that tell you when they've
 - [How it works](#-how-it-works)
 - [Design system](#-design-system)
 - [Quick start](#-quick-start)
+- [Troubleshooting](#-troubleshooting)
 - [Project structure](#-project-structure)
 - [Honest status, by screen](#-honest-status-by-screen)
 - [Roadmap](#-roadmap)
@@ -196,6 +197,17 @@ Open http://localhost:3000 — it redirects straight to `/dashboard`.
 npm run build   # production build
 npm run lint    # eslint
 ```
+
+## ✦ Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `npm install` fails on fonts or native deps | Delete `node_modules` and `package-lock.json`, then `npm install` again. Node 18.17+ is required — check with `node -v`. |
+| Fonts look wrong / fall back to system font | Fonts are self-hosted via `@fontsource/*` (Alata, Instrument Sans, Source Code Pro) rather than fetched from Google at build time. Confirm `@fontsource/alata`, `@fontsource/instrument-sans`, and `@fontsource/source-code-pro` installed correctly under `node_modules`. |
+| `next build` fails on `usePathname()` / prerender error | Make sure `cacheComponents` and `partialPrefetching` are **not** enabled in `next.config.ts` — Next 16's Cache Components feature conflicts with `usePathname()` outside `<Suspense>`, which the sidebar relies on. |
+| Port 3000 already in use | `npm run dev -- -p 3001` (or kill whatever's holding 3000). |
+| Blank/500 page after pulling latest changes | Stop the dev server, delete the `.next` cache folder, and run `npm run dev` again — stale build cache is the usual cause after a dependency or config change. |
+| TypeScript errors after editing `src/lib/data.ts` | Check `src/lib/types.ts` first — most fixtures are strongly typed against shared interfaces (`Incident`, `ResponseAction`, `SigmaRule`, …), so a shape mismatch there will surface as a type error at the usage site, not the data file. |
 
 ## ✦ Project structure
 
