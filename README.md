@@ -282,4 +282,4 @@ generated favicon/app-icon set.
 
 ## ✦ License
 
-MIT.
+[MIT](LICENSE).
