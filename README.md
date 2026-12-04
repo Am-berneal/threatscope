@@ -1,4 +1,9 @@
-# ThreatScope — security monitoring for teams too small for a SOC
+<p align="center">
+  <img src="public/logo-mark.png" alt="ThreatScope" width="88">
+</p>
+
+<h1 align="center">ThreatScope</h1>
+<p align="center">security monitoring for teams too small for a SOC</p>
 
 <p align="left">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-black?logo=next.js">
